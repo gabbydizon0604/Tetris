@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris - Human vs Human / Human vs PC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Mode Selection -->
+        <div class="mode-selection" id="modeSelection">
+            <h1 class="game-title">TETRIS BATTLE</h1>
+            <div class="mode-options">
+                <button class="mode-btn" id="humanVsPcBtn">
+                    <h2>HUMAN vs PC</h2>
+                    <p>Challenge the AI</p>
+                </button>
+                <button class="mode-btn" id="humanVsHumanBtn">
+                    <h2>HUMAN vs HUMAN</h2>
+                    <p>Local multiplayer</p>
+                </button>
+            </div>
+        </div>
+
+        <!-- Difficulty Selection (for Human vs PC) -->
+        <div class="difficulty-selection" id="difficultySelection" style="display: none;">
+            <h2>SELECT DIFFICULTY</h2>
+            <div class="difficulty-options">
+                <button class="difficulty-btn" data-level="easy">EASY</button>
+                <button class="difficulty-btn" data-level="normal">NORMAL</button>
+                <button class="difficulty-btn" data-level="hard">HARD</button>
+                <button class="difficulty-btn" data-level="expert">EXPERT</button>
+            </div>
+            <button class="back-btn" id="backToModeBtn">BACK</button>
+        </div>
+
+        <!-- Game Interface -->
+        <div class="game-interface" id="gameInterface" style="display: none;">
+            <div class="header">
+                <h1 class="game-title">TETRIS BATTLE</h1>
+                <div class="game-controls">
+                    <button class="control-btn" id="pauseBtn">PAUSE</button>
+                    <button class="control-btn" id="restartBtn">RESTART</button>
+                    <button class="control-btn" id="backToMenuBtn">MENU</button>
+                </div>
+            </div>
+
+            <div class="game-area">
+                <!-- Player 1 Board -->
+                <div class="player-board">
+                    <div class="player-info">
+                        <h3 class="player-name">PLAYER 1</h3>
+                        <div class="score-display">
+                            <div class="score-item">
+                                <span class="label">SCORE</span>
+                                <span class="value" id="player1Score">0</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="label">LEVEL</span>
+                                <span class="value" id="player1Level">1</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="label">LINES</span>
+                                <span class="value" id="player1Lines">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-board-container">
+                        <canvas id="player1Canvas" width="300" height="600"></canvas>
+                        <div class="game-overlay" id="player1Overlay">
+                            <div class="overlay-content">
+                                <h2 id="player1OverlayTitle">GAME OVER</h2>
+                                <p id="player1OverlayMessage">Player 1 Lost!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="next-piece-container">
+                        <h4>NEXT</h4>
+                        <canvas id="player1NextCanvas" width="120" height="120"></canvas>
+                    </div>
+                </div>
+
+                <!-- VS Divider -->
+                <div class="vs-divider">
+                    <div class="vs-text">VS</div>
+                    <div class="game-status" id="gameStatus">READY</div>
+                </div>
+
+                <!-- Player 2 Board (Human or PC) -->
+                <div class="player-board">
+                    <div class="player-info">
+                        <h3 class="player-name" id="player2Name">PLAYER 2</h3>
+                        <div class="score-display">
+                            <div class="score-item">
+                                <span class="label">SCORE</span>
+                                <span class="value" id="player2Score">0</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="label">LEVEL</span>
+                                <span class="value" id="player2Level">1</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="label">LINES</span>
+                                <span class="value" id="player2Lines">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-board-container">
+                        <canvas id="player2Canvas" width="300" height="600"></canvas>
+                        <div class="game-overlay" id="player2Overlay">
+                            <div class="overlay-content">
+                                <h2 id="player2OverlayTitle">GAME OVER</h2>
+                                <p id="player2OverlayMessage">Player 2 Lost!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="next-piece-container">
+                        <h4>NEXT</h4>
+                        <canvas id="player2NextCanvas" width="120" height="120"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Info -->
+            <div class="controls-info">
+                <div class="player-controls">
+                    <h4>PLAYER 1 CONTROLS</h4>
+                    <div class="control-item">
+                        <span class="key">A</span>
+                        <span class="action">Left</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">D</span>
+                        <span class="action">Right</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">S</span>
+                        <span class="action">Rotate</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">SHIFT</span>
+                        <span class="action">Drop</span>
+                    </div>
+                </div>
+
+                <div class="player-controls" id="player2Controls">
+                    <h4>PLAYER 2 CONTROLS</h4>
+                    <div class="control-item">
+                        <span class="key">DEL</span>
+                        <span class="action">Left</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">PGDN</span>
+                        <span class="action">Right</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">END</span>
+                        <span class="action">Rotate</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">ENTER</span>
+                        <span class="action">Drop</span>
+                    </div>
+                </div>
+
+                <div class="game-controls-info">
+                    <h4>GAME CONTROLS</h4>
+                    <div class="control-item">
+                        <span class="key">P</span>
+                        <span class="action">Pause</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">R</span>
+                        <span class="action">Restart</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div class="pause-overlay" id="pauseOverlay" style="display: none;">
+            <div class="overlay-content">
+                <h2>PAUSED</h2>
+                <p>Press P to resume</p>
+            </div>
+        </div>
+
+        <!-- Particles -->
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
